@@ -145,13 +145,3 @@ To rebuild only the risk lanes from saved results (no Colab):
 .\.venv\Scripts\python -m src.pipeline --stage fusion
 .\.venv\Scripts\python -m src.pipeline --stage export
 ```
-
-## Demo script (about 4 minutes)
-
-1. **Overview:** three lanes and five schemes. Say that the site shows data with planted cases.
-2. **Risk queue, Risk ranking:** open the top provider and read its reasons and charts.
-3. **Rule violations tab:** open one provider and show the exact claims.
-4. **Rings tab, then Fraud network:** press *Highlight ring* and click a ring provider.
-5. **Decide:** press *Confirm fraud*, then show the Decisions page.
-6. **Honest results:** say that money alone ranks about as well, and what the lanes add: reasons,
-   clear violations and rings.
