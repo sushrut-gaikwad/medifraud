@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk queue · MediFraud</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<script src="vendor/tailwind.js"></script>
+</head>
+<body>
+<main id="main" class="max-w-7xl mx-auto px-4 py-8">
+<h1 class="text-2xl font-bold">Risk queue</h1>
+<p class="text-slate-600 mt-1">Click a row to investigate.</p>
+<div id="tabs" role="tablist" aria-label="Lanes" class="flex flex-wrap gap-1 mt-5 border-b border-slate-200"></div>
+<div id="panel" role="tabpanel">
+<p id="note" class="muted mt-3"></p>
+<div class="flex flex-wrap gap-2 items-center mt-5">
+  <input id="search" type="search" placeholder="Search provider or reason" aria-label="Search provider or reason" class="border border-slate-300 rounded-lg px-3 py-2 text-sm w-64 bg-white">
+  <span id="chips" class="flex flex-wrap gap-2"></span>
+</div>
+<p id="count" class="muted mt-3" aria-live="polite"></p>
+<div class="card mt-2 scroll" style="padding:6px"><table class="grid-table"><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<div class="flex gap-3 items-center mt-4"><button class="btn" id="prev">Previous</button><span id="page" class="muted"></span><button class="btn" id="next">Next</button></div>
+</div>
+</main>
+<script src="js/app.js"></script>
+<script src="js/queue.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · MediFraud</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<script src="vendor/tailwind.js"></script>
+<script src="vendor/chart.umd.js"></script>
+</head>
+<body>
+<main id="main" class="max-w-7xl mx-auto px-4 py-8">
+<h1 class="text-3xl font-bold">Find health insurance fraud, and see why</h1>
+<p class="text-slate-600 mt-2 max-w-3xl">Three layers check every provider, and each has its own lane: machine learning ranks risk, rules list clear violations, and a graph finds groups working together.</p>
+<section id="kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6"></section>
+<p id="money-note" class="muted mt-2"></p>
+
+<h2 class="text-xl font-semibold mt-10 mb-3">Three lanes for investigators</h2>
+<section id="lanes" class="grid sm:grid-cols-3 gap-4"></section>
+<p class="muted mt-2">The lanes are kept separate. Rule hits and rings show as badges and add no points. The model does use rule and graph results as inputs, so they can affect its probability.</p>
+
+<h2 class="text-xl font-semibold mt-10 mb-3">Five schemes we look for</h2>
+<section id="schemes" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4"></section>
+
+<h2 class="text-xl font-semibold mt-10 mb-3">How it works</h2>
+<section class="card grid md:grid-cols-[1fr_auto_2fr_auto_1fr] gap-4 items-center text-center">
+  <div><b>Claims data</b><p class="muted">Providers, patients, claims</p></div>
+  <div class="text-2xl text-slate-400" aria-hidden="true">→</div>
+  <div class="grid gap-2">
+    <div class="rounded-lg p-3" style="background:#e8f0fe"><b>Rules</b> <span class="muted">6 checks for clear violations</span></div>
+    <div class="rounded-lg p-3" style="background:#efeafd"><b>Machine learning</b> <span class="muted">XGBoost + Isolation Forest</span></div>
+    <div class="rounded-lg p-3" style="background:#dff5ef"><b>Graph</b> <span class="muted">Shared patients and physicians</span></div>
+  </div>
+  <div class="text-2xl text-slate-400" aria-hidden="true">→</div>
+  <div><b>Three lanes</b><p class="muted">Rule violations · Risk ranking · Rings</p><p class="muted">An investigator decides</p></div>
+</section>
+
+<section class="grid lg:grid-cols-2 gap-6 mt-10">
+  <div class="card min-w-0">
+    <h2>Does each layer help the model?</h2>
+    <p class="muted mb-2">PR-AUC on held-out providers, original data. Higher is better. The dashed line is random guessing.</p>
+    <div class="chart" style="height:190px"><canvas id="ablation" role="img" aria-label="PR-AUC by feature set; values are in the table below"></canvas></div>
+    <div class="scroll mt-3"><table class="grid-table" id="ablation-table"></table></div>
+    <p id="ablation-note" class="muted mt-2"></p>
+  </div>
+  <div class="card min-w-0">
+    <h2>How much of each scheme do we find?</h2>
+    <p class="muted mb-2">Blue: cases we planted and then searched for. Grey: S4 has no planted cases, so it shows labelled fraud found in the original test data.</p>
+    <div class="chart"><canvas id="detection" role="img" aria-label="Detection rate by scheme"></canvas></div>
+    <p class="muted mt-3">We designed the planted cases ourselves, so real fraud will be harder to find.</p>
+  </div>
+</section>
+<h2 class="text-xl font-semibold mt-10 mb-3">Honest results</h2>
+<section class="card grid lg:grid-cols-[2fr_1fr] gap-8">
+  <ul id="honest" class="space-y-3 text-sm list-disc pl-5"></ul>
+  <div><p class="muted mb-2">Risk levels on the original data</p><table class="grid-table" id="tiers"></table><p class="muted mt-5 mb-2">Do the scores match reality? (original data)</p><table class="grid-table" id="bands"></table></div>
+</section>
+</main>
+<script src="js/app.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

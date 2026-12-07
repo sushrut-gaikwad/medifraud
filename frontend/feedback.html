@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decisions · MediFraud</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<script src="vendor/tailwind.js"></script>
+</head>
+<body>
+<main id="main" class="max-w-7xl mx-auto px-4 py-8">
+<h1 class="text-2xl font-bold">Investigator decisions</h1>
+<p class="text-slate-600 mt-1">Every decision is saved with its time. In a real system, these would become new labels for training the model.</p>
+<section id="totals" class="flex flex-wrap gap-4 mt-5"></section>
+<div class="card mt-4 scroll" style="padding:6px"><table class="grid-table"><thead><tr><th>Time</th><th>Provider</th><th>Decision</th><th>Risk at decision</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<script src="js/app.js"></script>
+<script src="js/feedback.js"></script>
+</body>
+</html>

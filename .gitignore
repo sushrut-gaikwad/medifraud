@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Data: Kaggle CSVs (download them yourself), databases, pipeline outputs, decisions
+/data/
+results.zip
+colab/colab_bundle.zip
+
+# Website data built from the Kaggle data (rebuild with: python -m src.pipeline --all --sample)
+frontend/data/
+
+# Local tool settings
+.claude/
